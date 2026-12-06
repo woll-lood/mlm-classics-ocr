@@ -21,15 +21,28 @@
 
 文件较大（单本 68–133 MB），放在 **Releases** 里：
 
-👉 [最新版本](../../releases/latest)
+👉 **[v1.0 下载页](https://github.com/woll-lood/mlm-classics-ocr/releases/tag/v1.0)**
 
-单本直接下载也可用：
+> GitHub 的附件名会过滤非 ASCII 字符（中文会变成 `default.pdf`），因此下载文件名用拼音。对照如下：
+
+| 书名 | 下载文件名 | 大小 |
+|---|---|---|
+| 马克思恩格斯《共产党宣言》(2018年版·可复制文字层) | `gongchandangxuanyan-2018-ocr.pdf` | 95.1 MB |
+| 恩格斯《社会主义从空想到科学的发展》(2018年版·可复制文字层) | `kongxiangdao-kexue-defazhan-2018-ocr.pdf` | 100.4 MB |
+| 恩格斯《家庭、私有制和国家的起源》(2018年版·可复制文字层) | `jiating-siyouzhi-guojiadeqiyuan-2018-ocr.pdf` | 111.3 MB |
+| 列宁《帝国主义是资本主义的最高阶段》(2020年版·可复制文字层) | `diguozhuyi-zuigaofazhan-2020-ocr.pdf` | 76.4 MB |
+| 列宁《国家与革命》(2020年版·可复制文字层) | `guojia-yu-geming-2020-ocr.pdf` | 67.9 MB |
+| 列宁《怎么办？》(2018年版·可复制文字层) | `zenmeban-2018-ocr.pdf` | 133.1 MB |
+
+单本直链格式：
 
 ```
-https://github.com/<user>/<repo>/releases/download/v1.0/<文件名>
+https://github.com/woll-lood/mlm-classics-ocr/releases/download/v1.0/<下载文件名>
 ```
 
-SHA-256 见 [CHECKSUMS.txt](CHECKSUMS.txt)，下载后校验：
+例：`.../v1.0/gongchandangxuanyan-2018-ocr.pdf`
+
+下载后改回中文名即可（不影响文件内容）。SHA-256 见 [CHECKSUMS.txt](CHECKSUMS.txt)，校验：
 
 ```powershell
 Get-FileHash "恩格斯《家庭、私有制和国家的起源》(2018年版·可复制文字层).pdf" -Algorithm SHA256
