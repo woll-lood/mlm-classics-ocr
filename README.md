@@ -23,9 +23,22 @@
 
 👉 **[v1.0 下载页](https://github.com/woll-lood/mlm-classics-ocr/releases/tag/v1.0)**
 
-> GitHub 的附件名会过滤非 ASCII 字符（中文会变成 `default.pdf`），因此下载文件名用拼音。对照如下：
+页面上六本书显示的是**中文书名**（Release 附件的 `label` 字段）。但**点击下载时得到的文件名是拼音**——这是 GitHub 的硬限制，不是设置问题：
 
-| 书名 | 下载文件名 | 大小 |
+> GitHub 会过滤 Release 附件名里的非 ASCII 字符。实测三种方式（`gh` 命令行上传、API 直传、API 改名）结果一致：
+> `国家与革命.pdf` → `default.pdf`；`abc-测试-2018.txt` → `abc-.-2018.txt`（中文被删，ASCII 保留）。
+> 附件名 `name` 只能 ASCII；中文只能写进 `label`，而 `label` 只影响页面显示，不影响下载文件名。
+
+**想拿到中文文件名，用仓库里的脚本一键下载并改名：**
+
+```powershell
+# 下载本仓库后，在仓库目录执行（六本共 584 MB，可断点续传重跑）
+.\下载并改名为中文.ps1
+```
+
+脚本会按对照表把文件存成中文名，已存在的自动跳过。也可以手动改：下载后把文件名改成下面左列即可，不影响内容与校验。
+
+| 书名（页面显示名 / 目标中文文件名） | 下载文件名（GitHub 限制） | 大小 |
 |---|---|---|
 | 马克思恩格斯《共产党宣言》(2018年版·可复制文字层) | `gongchandangxuanyan-2018-ocr.pdf` | 95.1 MB |
 | 恩格斯《社会主义从空想到科学的发展》(2018年版·可复制文字层) | `kongxiangdao-kexue-defazhan-2018-ocr.pdf` | 100.4 MB |
@@ -42,7 +55,7 @@ https://github.com/woll-lood/mlm-classics-ocr/releases/download/v1.0/<下载文�
 
 例：`.../v1.0/gongchandangxuanyan-2018-ocr.pdf`
 
-下载后改回中文名即可（不影响文件内容）。SHA-256 见 [CHECKSUMS.txt](CHECKSUMS.txt)，校验：
+SHA-256 见 [CHECKSUMS.txt](CHECKSUMS.txt)，校验：
 
 ```powershell
 Get-FileHash "恩格斯《家庭、私有制和国家的起源》(2018年版·可复制文字层).pdf" -Algorithm SHA256
